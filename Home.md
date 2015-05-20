@@ -1,4 +1,5 @@
 Maven coordinates:
+
 Group | Artifact | Version
 -------- | -------- | --------
 `com.emc.ecs` | `object-client` | `1.2.0-rc.1`
