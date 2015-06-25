@@ -13,10 +13,9 @@ There are two ways to use the client: with or without the "Smart Client".  If yo
     
     // client-side load balancing (direct to individual nodes)
     // single VDC
-    config = new S3Config("http", 9020, NODE_IP1, NODE_IP2);
+    config = new S3Config("http", NODE_IP1, NODE_IP2);
     // multiple VDCs
-    config = new S3Config("http", 9020,
-            new Vdc("Boston", VDC1_NODE1, VDC1_NODE2),
+    config = new S3Config("http", new Vdc("Boston", VDC1_NODE1, VDC1_NODE2),
             new Vdc("Seattle", VDC2_NODE1, VDC2_NODE2));
     
     config.withIdentity(S3_ACCESS_KEY_ID).withSecretKey(S3_SECRET_KEY);
