@@ -2,7 +2,7 @@ Maven coordinates:
 
 Group | Artifact | Version
 -------- | -------- | --------
-`com.emc.ecs` | `object-client` | `2.0.0`
+`com.emc.ecs` | `object-client` | `2.0.1`
 
 There are two ways to use the client: with or without the "Smart Client".  If your system has a traditional load balancer set up behind a VIP and DNS, then configure with S3VHostConfig.  If you want to use the software load balancer built-in to the client and have direct access to all the ECS nodes by IP, then use S3Config and the smart client will use the hosts you provide to discover all the ECS node IPs and load balance across them automatically.
 
