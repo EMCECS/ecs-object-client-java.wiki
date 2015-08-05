@@ -23,3 +23,12 @@ There are two ways to use the client: with or without the "Smart Client".  If yo
     config.withIdentity(S3_ACCESS_KEY_ID).withSecretKey(S3_SECRET_KEY);
 
     S3Client s3Client = new S3JerseyClient(config);
+
+A note on performance
+---
+
+In high throughput environments (10GbE+), the apache client can be a bottleneck. To maximize performance in these situations, you can configure the client to use HttpURLConnection instead by using the optional constructor
+
+    S3Client s3Client = new S3JerseyClient(config, new URLConnectionClientHandler());
+
+Note that this handler does *not* support Expect: 100-Continue behavior if that is important to you.  However, we have witnessed a 5x throughput increase with a simultaneous .5x CPU load using this handler.
