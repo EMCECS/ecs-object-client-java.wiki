@@ -1,4 +1,33 @@
-Maven coordinates:
+## log4j is now optional!
+
+Starting with version 2.2.2, you can replace log4j with any logger that has an slf4j binding. For example, to use slf4j-simple, declare your dependencies as shown below.
+
+### Gradle projects
+    compile ("com.emc.ecs:object-client:2.2.2") {
+        exclude group: 'org.slf4j', module: 'slf4j-log4j12'
+    }
+    runtime "org.slf4j:slf4j-simple:1.7.5"
+### Maven projects
+    <dependency>
+      <groupId>com.emc.ecs</groupId>
+      <artifactId>object-client</artifactId>
+      <version>2.2.2</version>
+      <scope>compile</scope>
+      <exclusions>
+        <exclusion>
+          <artifactId>slf4j-log4j12</artifactId>
+          <groupId>org.slf4j</groupId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-simple</artifactId>
+      <version>1.7.5</version>
+      <scope>runtime</scope>
+    </dependency>
+
+## Maven coordinates:
 
 Group | Artifact | Version
 -------- | -------- | --------
@@ -28,7 +57,7 @@ If you want to use the software load balancer built-in to the client and have di
 
     S3Client s3Client = new S3JerseyClient(config);
 
-A note on performance
+## A note on performance
 ---
 
 In high throughput environments (10GbE+), the apache client can be a bottleneck. To maximize performance in these situations, you can configure the client to use HttpURLConnection instead by using the optional constructor
