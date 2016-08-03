@@ -31,7 +31,7 @@ Starting with version 2.2.2, you can replace log4j with any logger that has an s
 
 Group | Artifact | Version
 -------- | -------- | --------
-`com.emc.ecs` | `object-client` | `2.2.1`
+`com.emc.ecs` | `object-client` | `2.2.2`
 
 There are two ways to use the client: with or without the "Smart Client".  If your system has a traditional load balancer set up behind a VIP, then use the URI constructor of S3Config.  Note that virtual-host-style requests (where bucket.namespace is prepended to the host) are not enabled by default.  To enable this, call setUseVHost(true).
 
