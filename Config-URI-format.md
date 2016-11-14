@@ -13,18 +13,33 @@ Here are some examples.
 
 * A standard S3 client config URI for a 3-VDC deployment using encrypted traffic and geo-pinning.
 
-The 
-        https://10.1.100.11:9021vdcs=10.1.100.11,10.1.100.12&vdcs=10.2.100.11,10.2.100.12&vdcs=10.3.100.11,10.3.100.12&geoPinningEnabled=true&geoReadRetryFailover=true&identity=<access-key>&secretKey=<secret-key>
+        https://10.1.100.11:9021?vdcs=10.1.100.11,10.1.100.12&vdcs=10.2.100.11,10.2.100.12&vdcs=10.3.100.11,10.3.100.12&geoPinningEnabled=true&geoReadRetryFailover=true&identity=<access-key>&secretKey=<secret-key>
 
 The ECS S3 client config URI has the following available parameters.
-* useVHost - must be `true` or `false` (default `false`).
-    protected boolean signNamespace = true;
-    protected boolean checksumEnabled = true;
-    protected boolean retryEnabled = true;
-    protected int initialRetryDelay = DEFAULT_INITIAL_RETRY_DELAY;
-    protected int retryLimit = DEFAULT_RETRY_LIMIT;
-    protected int retryBufferSize = DEFAULT_RETRY_BUFFER_SIZE;
-    protected float faultInjectionRate = 0.0f;
-    protected boolean signMetadataSearch = true;
+* `checksumEnabled` - `true` or `false`, defaults to `true`.
+* `chunkedEncodingSize` - integer number of bytes, defaults to `2MB`.
+* `faultInjectionRate` - long integer, defaults to `0.0f` (no fault injection).
+* `geoPinningEnabled` - `true` or `false`, defaults to `false`.
+* `geoReadRetryFailover` - `true` or `false`, defaults to `false`.
+* `identity` - any string, no default.
+* `initialRetryDelay` - integer number of milliseconds, defaults to `1000`.
+* `namespace` - any string, no default.
+* `port` - integer, defaults to `9020` for http and `9021` for https protocols, `-1` otherwise. Must be specified following URI syntax, not in the query.
+* `protocol` - `HTTP` or `HTTPS`, case insensitive. Must be specified following URI syntax, not in the query.
+* `retryBufferSize` - integer number of bytes, defaults to `2MB`.
+* `retryEnabled` - `true` or `false`, defaults to `true`.
+* `retryLimit` - integer, defaults to `3`.
+    private String rootContext;
+* `secretKey` - any string, no default.
+    private long serverClockSkew;
+* `signMetadataSearch` - `true` or `false`, defaults to `true`.
+* `signNamespace` - `true` or `false`, defaults to `true`.
+* `smartClient` - `true` or `false`, defaults to `true`.
+    private String userAgent = DEFAULT_USER_AGENT;
+* `useVHost` - `true` or `false` (default `false`).
+* `vdcs` - each instance is a single vdc, represented as a comma-separated list of hosts, with the first used as the name. Multiple instances are allowed.
+* Custom properties - user determined, set in the query as `property=value`.
+
+
 
  
