@@ -37,7 +37,7 @@ The ECS S3 client config URI has the following available parameters.
 * `smartClient` - `true` or `false`, defaults to `true`.
 * `userAgent` - any string, defaults to `ECS Java SDK` plus version numbers and operating system information.
 * `useVHost` - `true` or `false` (default `false`).
-* `vdcs` - each instance is a single vdc, represented as a comma-separated list of hosts, with the first used as the name. Multiple instances are allowed.
+* `vdcs` - each instance is a single vdc, represented as a comma-separated list of hosts, with the first used as the name. Multiple instances are allowed. NOTE: You can also specify a single host in the URI, before the query, and that will be used as a single one-node VDC if no `vdcs` are specified in the query.
 * Custom properties - user determined, set in the query as `property=value`.
 
 
