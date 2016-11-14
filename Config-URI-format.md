@@ -24,18 +24,18 @@ The ECS S3 client config URI has the following available parameters.
 * `identity` - any string, no default.
 * `initialRetryDelay` - integer number of milliseconds, defaults to `1000`.
 * `namespace` - any string, no default.
-* `port` - integer, defaults to `9020` for http and `9021` for https protocols, `-1` otherwise. Must be specified following URI syntax, not in the query.
+* `port` - integer, defaults to `9020` for `HTTP` and `9021` for `HTTPS` protocols, `-1` otherwise. Must be specified following URI syntax, not in the query.
 * `protocol` - `HTTP` or `HTTPS`, case insensitive. Must be specified following URI syntax, not in the query.
 * `retryBufferSize` - integer number of bytes, defaults to `2MB`.
 * `retryEnabled` - `true` or `false`, defaults to `true`.
 * `retryLimit` - integer, defaults to `3`.
-    private String rootContext;
+* `rootContext` - any string. Must be set following URI syntax (as the path), not in the query.
 * `secretKey` - any string, no default.
-    private long serverClockSkew;
+* `serverClockSkew` - long integer number of milliseconds, defaults to `0`.
 * `signMetadataSearch` - `true` or `false`, defaults to `true`.
 * `signNamespace` - `true` or `false`, defaults to `true`.
 * `smartClient` - `true` or `false`, defaults to `true`.
-    private String userAgent = DEFAULT_USER_AGENT;
+* `userAgent` - any string, defaults to `ECS Java SDK` plus version numbers and operating system information.
 * `useVHost` - `true` or `false` (default `false`).
 * `vdcs` - each instance is a single vdc, represented as a comma-separated list of hosts, with the first used as the name. Multiple instances are allowed.
 * Custom properties - user determined, set in the query as `property=value`.
