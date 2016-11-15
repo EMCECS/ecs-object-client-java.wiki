@@ -4,10 +4,9 @@ Since v2.2.4, a mechanism exists that allows users to specify the complete ECS S
 
 To convert a config URI to an S3Config object and back, use the following code:
 
-```ConfigUri<S3Config> s3ConfigUri = new ConfigUri<S3Config>(S3Config.class);
- 
-S3Config s3Config = s3ConfigUri.parseUri(uri); // convert a config URI to S3Config instance
-uri = s3ConfigUri.generateUri(s3Config); // convert an S3Config instance to a config URI```
+    ConfigUri<S3Config> s3ConfigUri = new ConfigUri<S3Config>(S3Config.class);
+    S3Config s3Config = s3ConfigUri.parseUri(uri); // convert a config URI to S3Config instance
+    uri = s3ConfigUri.generateUri(s3Config); // convert an S3Config instance to a config URI
 
 Here are some examples.
 * A simple S3 client config URI for ECS Test Drive.
