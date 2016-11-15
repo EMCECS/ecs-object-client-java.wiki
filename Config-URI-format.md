@@ -1,4 +1,4 @@
-The latest releases allow users to specify the complete ECS S3 client configuration in a single bring by using a Config URI. A Config URI follows the standard URI spec:
+Since v2.2.4, a mechanism exists that allows users to specify the complete ECS S3 client configuration in a single string by using a Config URI. A Config URI follows the standard URI spec:
 
     <protocol>://<host>[:<port>][/path][?<param-key>=<param-value>][&<param-key>=<param-value>][...]
 
@@ -38,7 +38,7 @@ The ECS S3 client config URI has the following available parameters.
 * `userAgent` - any string, defaults to `ECS Java SDK` plus version numbers and operating system information.
 * `useVHost` - `true` or `false` (default `false`).
 * `vdcs` - each instance is a single vdc, represented as a comma-separated list of hosts, with the first used as the name. Multiple instances are allowed. NOTE: You can also specify a single host in the URI, before the query, and that will be used as a single one-node VDC if no `vdcs` are specified in the query.
-* Custom properties - user determined, set in the query as `property=value`.
+* Custom config properties - passed to the HTTP client implementation, set in the query as `properties.<name>=<value>`. Example: to set Jersey's socket connect timeout to 50 secs: `properties.com.sun.jersey.client.property.connectTimeout=50000`.
 
 
 
