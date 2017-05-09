@@ -62,6 +62,8 @@ If you want to use the software load balancer built-in to the client and have di
 
 In high throughput environments (10GbE+), the apache client can be a bottleneck. To maximize performance in these situations, you can configure the client to use HttpURLConnection instead by using the optional constructor
 
+    // you need to increase Java's connection pool limits if you have more than 5 threads
+    System.setProperty("http.maxConnections", "100");
     S3Client s3Client = new S3JerseyClient(config, new URLConnectionClientHandler());
 
 Note that this handler does *not* support Expect: 100-Continue behavior if that is important to you.  However, we have witnessed a 5x throughput increase with a simultaneous .5x CPU load using this handler.
