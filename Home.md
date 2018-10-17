@@ -3,7 +3,7 @@
 Starting with version 2.2.2, you can replace log4j with any logger that has an slf4j binding. For example, to use slf4j-simple, declare your dependencies as shown below.
 
 ### Gradle projects
-    compile ("com.emc.ecs:object-client:2.2.2") {
+    compile ("com.emc.ecs:object-client:3.1.3") {
         exclude group: 'org.slf4j', module: 'slf4j-log4j12'
     }
     runtime "org.slf4j:slf4j-simple:1.7.5"
@@ -11,7 +11,7 @@ Starting with version 2.2.2, you can replace log4j with any logger that has an s
     <dependency>
       <groupId>com.emc.ecs</groupId>
       <artifactId>object-client</artifactId>
-      <version>3.0.1</version>
+      <version>3.1.3</version>
       <scope>compile</scope>
       <exclusions>
         <exclusion>
@@ -31,7 +31,7 @@ Starting with version 2.2.2, you can replace log4j with any logger that has an s
 
 Group | Artifact | Version
 -------- | -------- | --------
-`com.emc.ecs` | `object-client` | `3.0.1`
+`com.emc.ecs` | `object-client` | `3.1.3`
 
 There are two ways to use the client: with or without the "Smart Client".  If your system has a traditional load balancer set up behind a VIP, then use the URI constructor of S3Config.  Note that virtual-host-style requests (where bucket.namespace is prepended to the host) are not enabled by default.  To enable this, call setUseVHost(true).
 
