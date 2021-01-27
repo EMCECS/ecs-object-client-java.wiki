@@ -61,7 +61,7 @@ If you want to use the software load balancer built-in to the client and have di
 
 ### Closing
 
-Be **sure** to close each client instance when you are done using it.  There are background threads associated with the smart-client, and potentially other resources that need to be cleaned up when the client shuts down.  You can do this by using the client in a try-with-resources block:
+Be **sure** to close each client instance when you are done using it.  There is a background thread associated with the smart-client, and potentially other resources that need to be cleaned up when the client shuts down.  You can do this by using the client in a try-with-resources block:
 
     try (S3Client s3 = new S3JerseyClient(s3Config)) {
         // execute S3 operations...
