@@ -33,6 +33,8 @@ Group | Artifact | Version
 -------- | -------- | --------
 `com.emc.ecs` | `object-client` | `3.1.3`
 
+## Usage
+
 There are two ways to use the client: with or without the "Smart Client".  If your system has a traditional load balancer set up behind a VIP, then use the URI constructor of S3Config.  Note that virtual-host-style requests (where bucket.namespace is prepended to the host) are not enabled by default.  To enable this, call setUseVHost(true).
 
 If you want to use the software load balancer built-in to the client and have direct access to all the ECS nodes by IP, then use the alternate constructors of S3Config and the smart client will use the hosts you provide to discover all the ECS node IPs and load balance across them automatically.
@@ -57,8 +59,29 @@ If you want to use the software load balancer built-in to the client and have di
 
     S3Client s3Client = new S3JerseyClient(config);
 
-## A note on performance
+### Closing
+
+Be **sure** to close each client instance when you are done using it.  There are background threads associated with the smart-client, and potentially other resources that need to be cleaned up when the client shuts down.  You can do this by using the client in a try-with-resources block:
+
+    try (S3Client s3 = new S3JerseyClient(s3Config)) {
+        // execute S3 operations...
+    }
+
+... or by explicitly calling `destroy()`:
+
+    // close() method on some arbitrary component that owns an S3 client
+    public void close() {
+        try {
+            if (s3Client != null) s3Client.destroy();
+        } catch (Exception e) {
+            log.warn("could not destroy S3 client", e);
+        }
+        super.close();
+    }
+
 ---
+
+## A note on performance
 
 In high throughput environments (10GbE+), the apache client can be a bottleneck. To maximize performance in these situations, you can configure the client to use HttpURLConnection instead by using the optional constructor
 
