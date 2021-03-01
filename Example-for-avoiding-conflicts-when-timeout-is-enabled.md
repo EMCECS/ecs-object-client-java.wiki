@@ -7,7 +7,8 @@ Here is an example for a conflict occurred with only one user when read timeout 
 3. 1.b get 200 response
 4. then the client update the object with request 2, also get 200 response
 5. At this point request 1.a actually succeeded on ECS, the update 2 was overwrite to empty.
-6. You can avoid this scenario by using IfNoneMatch and IfMatch as an optimistic lock:
+
+## You can avoid this scenario by using IfNoneMatch and IfMatch as an optimistic lock:
 
 Usage:
 
