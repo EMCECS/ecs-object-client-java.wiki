@@ -29,18 +29,18 @@ The default read timeout for the client is 60 seconds and the default connect ti
 S3Config s3Config = ...
 // set connect timeout:
 s3config.setProperty(ClientConfig.PROPERTY_CONNECT_TIMEOUT, 30000); // value is MS
-// set read timeout (for long-running calls):
+// set read timeout (for long-running calls) - set to 0 to disable:
 s3config.setProperty(ClientConfig.PROPERTY_READ_TIMEOUT, 300000); // value is MS
 
 S3Client s3Client = new S3JerseyClient(s3Config);
 ```
 
-Versions after 3.1.3:
+Versions 3.2.0 and above:
 ```
 S3Config s3Config = ...
 // set connect timeout:
 s3config.setConnectTimeout(30000); // value is MS
-// set read timeout (for long-running calls):
+// set read timeout (for long-running calls) - set to 0 to disable:
 s3config.setReadTimeout(300000); // value is MS
 
 S3Client s3Client = new S3JerseyClient(s3Config);
