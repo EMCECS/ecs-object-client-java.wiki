@@ -1,7 +1,7 @@
 # WARNING
 Before reading further, it is important to point out the inherent risks of using client request timeouts.
 
-Versions 3.1.3 and below have read timeout defaulted to 1 minute, which has potential risk (see below).
+Versions 3.1.3 and below have read timeout defaulted to 1 minute, which has potential risk (see below).  
 Versions 3.2.0 and above are defaulted to off.
 
 ## Lost Update Problem
