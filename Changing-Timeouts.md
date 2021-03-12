@@ -1,7 +1,8 @@
 # WARNING
 Before reading further, it is important to point out the inherent risks of using client request timeouts.
 
-Versions 3.1.3 and below have read timeout defaulted to 1 minute, which has the potential risk; Versions after 3.1.3 are defaulted to off;
+Versions 3.1.3 and below have read timeout defaulted to 1 minute, which has potential risk (see below).
+Versions 3.2.0 and above are defaulted to off.
 
 ## Lost Update Problem
 The S3 protocol does not provide any transaction semantics outside of a single request.  With this in mind, if a client PUT request times out, it is very possible (likely in fact) that this request will eventually execute on the server side.  So whenever you use a client timeout, you must be aware of the possibility of delayed execution on any timed out request.  This _could_ lead to lost updates.  For example, imagine the following scenario:
