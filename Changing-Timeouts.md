@@ -35,7 +35,7 @@ s3config.setProperty(ClientConfig.PROPERTY_READ_TIMEOUT, 300000); // value is MS
 S3Client s3Client = new S3JerseyClient(s3Config);
 ```
 
-Versions 3.2.0 and above:
+Versions 3.2.0 and above (default read timeout is disabled):
 ```
 S3Config s3Config = ...
 // set connect timeout:
