@@ -10,7 +10,7 @@ To execute a release, simply run the following gradle command:
 ```
 ./gradlew release -Prelease.stage=final -Prelease.scope={major|minor|patch}
 ```
-Here, the release scope corresponds with a major, minor, or patch version increment.  The versioning is all based on tags, so when you execute this command, the plugin will detect the current version based on the latest git tag, and increment it according to the specified scope.
+Here, the release scope corresponds with a major, minor, or patch version increment (you must choose one).  The versioning is all based on tags, so when you execute this command, the plugin will detect the current version based on the latest git tag, and increment it according to the specified scope.
 
 ## Keep Versions Out of the Build File
 Because we use semantic versioning with tags, there is no need for versions in the build file.  In fact, committing a hard-coded version will counteract the semantic versioning and cause issues in future builds.
