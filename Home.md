@@ -59,15 +59,13 @@ If you want to use the software load balancer built-in to the client and have di
 
     S3Client s3Client = new S3JerseyClient(config);
 
+### Sharing a Singleton
+
+This client is thread-safe, so multiple threads can share a single instance of the client.  This is highly recommended, since constructing and destroying instances are relatively expensive operations, and each instance consumes some amount of resources.
+
 ### Closing
 
-Be **sure** to close each client instance when you are done using it.  There is a background thread associated with the smart-client, and potentially other resources that need to be cleaned up when the client shuts down.  You can do this by using the client in a try-with-resources block:
-
-    try (S3Client s3 = new S3JerseyClient(s3Config)) {
-        // execute S3 operations...
-    }
-
-... or by explicitly calling `destroy()`:
+Be **sure** to close the client instance when you are done using it.  There is a background thread associated with the smart-client, and potentially other resources that need to be cleaned up when the client shuts down.  You can do this by explicitly calling `destroy()` when you are completely done using the client:
 
     // close() method on some arbitrary component that owns an S3 client
     public void close() {
