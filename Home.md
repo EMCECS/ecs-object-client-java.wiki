@@ -79,12 +79,12 @@ Be **sure** to close the client instance when you are done using it.  There is a
 
 ---
 
-## A note on performance
+## HTTP Client Differences
 
-In high throughput environments (10GbE+), the apache client can be a bottleneck. To maximize performance in these situations, you can configure the client to use HttpURLConnection instead by using the optional constructor
+In high throughput environments (10GbE+) and with certain versions of the JVM, the apache client has been shown to be less efficient than the native JVM client (URLConnection). To maximize performance in these situations, you can configure the client to use HttpURLConnection instead by using the optional constructor
 
     // you need to increase Java's connection pool limits if you have more than 5 threads
     System.setProperty("http.maxConnections", "100");
     S3Client s3Client = new S3JerseyClient(config, new URLConnectionClientHandler());
 
-Note that this handler does *not* support Expect: 100-Continue behavior if that is important to you.  However, we have witnessed a 5x throughput increase with a simultaneous .5x CPU load using this handler.
+Note that this handler does *not* support Expect: 100-Continue behavior if that is important to you.  However, we have witnessed up to a 5x throughput increase with a simultaneous .5x CPU load using this handler with certain older releases of Java 8 (we have not tested this with recent updates).
