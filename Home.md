@@ -81,7 +81,7 @@ Be **sure** to close the client instance when you are done using it.  There is a
 
 ## HTTP Client Differences
 
-In high throughput environments (10GbE+) and with certain versions of the JVM, the apache client has been shown to be less efficient than the native JVM client (URLConnection). To maximize performance in these situations, you can configure the client to use HttpURLConnection instead by using the optional constructor
+In high throughput environments (10GbE+) and with certain versions of the JVM, the apache HTTP client (used by default) has been shown to be less efficient than the native JVM HTTP client (HttpURLConnection). To maximize performance in these situations, you can configure the S3 client to use HttpURLConnection instead by using the optional constructor
 
     // you need to increase Java's connection pool limits if you have more than 5 threads
     System.setProperty("http.maxConnections", "100");
