@@ -88,3 +88,13 @@ In high throughput environments (10GbE+) and with certain versions of the JVM, t
     S3Client s3Client = new S3JerseyClient(config, new URLConnectionClientHandler());
 
 Note that this handler does *not* support Expect: 100-Continue behavior if that is important to you.  However, we have witnessed up to a 5x throughput increase with a simultaneous .5x CPU load using this handler with certain older releases of Java 8 (we have not tested this with recent updates).
+
+From version 4.0.0, the constructors to create a client have been changed.
+
+    // Default Apache client
+    S3JerseyClient(S3Config s3Config);
+    // All type of clients, like HttpURLConnection
+    S3JerseyClient(S3Config config, String clientTransportConnector);
+
+which means, you need to specify the 2nd param if Apache is not your choice.
+For example, you can create an HttpURLConnection client by `S3JerseyClient(config, "HTTPURLCONNECTION")`. For now, we only support these two types, but stay tuned for more.
